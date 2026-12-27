@@ -3,7 +3,8 @@
 > [!IMPORTANT]
 > **Agent Communication Language / Язык общения агента:**
 > - **User Dialogue & Interaction:** Always conduct dialogue, reply to user prompts, explain architectural decisions, and provide instructions in **Russian** (`ru-RU`).
-> - **Code & Technical Artifacts:** All code, variables, configuration keys, file contents, comments, documentation, and Git commit messages must strictly remain in **English**.
+> - **User-Facing Documentation (Bilingual, Russian-First):** Root `README.md` and repository descriptions are in **Russian** (primary audience), mirrored in English under `docs/en/README.md` (matching `rpi-edge-node`).
+> - **Code & Technical Artifacts:** All code, variables, configuration keys, comments, internal engineering docs, and Git commit messages must strictly remain in **English**.
 
 > **Target Platform:** Raspberry Pi 4B (DietPi OS / Debian GNU/Linux Bookworm, ARM64 / `linux/arm64`)
 > **Server Engine:** [Pumpkin MC](https://github.com/Pumpkin-MC/Pumpkin) (`0.3.x`, Rust, WASM Plugin API v0.2 / `wasm32-wasip3`)
