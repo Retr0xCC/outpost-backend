@@ -1,0 +1,80 @@
+# ========================================================
+# 1. Antigravity Security: Secret Boundaries & Credentials
+# ========================================================
+# Strict prohibition per AGENTS.md: Never expose secrets, API tokens, or keys to LLM context
+.env
+.env.*
+*.env
+!.env.example
+!*.env.example
+secrets/
+private/
+credentials/
+
+# Private keys, certificates and authentication credentials
+*.key
+*.pem
+*.pfx
+*.p12
+*.crt
+*.csr
+id_rsa*
+id_ed25519*
+known_hosts*
+
+# ========================================================
+# 2. Context Window & Token Burn Optimization
+# ========================================================
+# Git internal database (huge pack files, loose objects, and commit history)
+.git/
+
+# Compiled Go binaries and build outputs (raw machine code burns context with zero reasoning value)
+bin/
+dist/
+build/
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+main
+server
+*.dSYM/
+
+# SQLite databases, write-ahead logs, and memory buffers (binary blobs with zero LLM reasoning value)
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.sqlite-shm
+*.sqlite-wal
+data/*.db
+data/*.sqlite*
+
+# Player skin textures and user uploads (PNG binaries that must never enter agent context)
+data/skins/*
+!data/skins/.gitkeep
+data/skins/*.png
+uploads/*
+!uploads/.gitkeep
+
+# Logs, test coverage reports, and diagnostic profiles
+*.log
+*.out
+cover.out
+.coverage
+coverage.txt
+*.prof
+*.pprof
+
+# IDE and OS metadata caches
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+*~

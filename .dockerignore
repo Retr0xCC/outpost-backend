@@ -1,0 +1,14 @@
+.git
+.github
+.env
+.env.*
+!.env.example
+bin/
+data/
+deploy/
+plugin/target/
+*.db
+*.db-shm
+*.db-wal
+*.wasm
+*.log

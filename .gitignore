@@ -1,0 +1,104 @@
+# ========================================================
+# 1. Go build artifacts & Binaries
+# ========================================================
+bin/
+dist/
+build/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+main
+server
+*.dSYM/
+
+# ========================================================
+# 2. Database & Local Storage
+# ========================================================
+# SQLite database files and journals
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.sqlite-shm
+*.sqlite-wal
+
+# Dynamic local data directory (preserve structure via .gitkeep)
+data/*
+!data/.gitkeep
+uploads/*
+!uploads/.gitkeep
+
+# ========================================================
+# 3. Rust WASM Plugin Artifacts
+# ========================================================
+plugin/target/
+*.wasm
+
+# ========================================================
+# 4. Secrets, Environment & Credentials
+# ========================================================
+# 12-Factor application environment files
+.env
+.env.*
+*.env
+!.env.example
+!*.env.example
+
+# Certificates, private keys and tokens
+*.key
+*.pem
+*.crt
+*.pfx
+*.p12
+id_rsa*
+id_ed25519*
+secrets/
+credentials/
+
+# ========================================================
+# 5. Testing, Profiling & Coverage
+# ========================================================
+*.out
+cover.out
+.coverage
+coverage.txt
+*.prof
+*.pprof
+
+# ========================================================
+# 6. Operating System & IDEs
+# ========================================================
+# Operating System artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# Editors & IDEs (vim, emacs, jetbrains)
+*.swp
+*.swo
+*~
+.*.swp
+.idea/
+
+# VS Code (preserve team recommendations, ignore local state)
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+
+# ========================================================
+# 7. Docker & Local Compose Overrides
+# ========================================================
+docker-compose.override.yml
+docker-compose.override.yaml
+
+# ========================================================
+# 8. Local Planning & Migration Notes
+# ========================================================
+deploy/*-plan.md

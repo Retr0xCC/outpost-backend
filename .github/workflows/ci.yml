@@ -1,0 +1,100 @@
+name: CI (Go, Rust WASM & Docker Checks)
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  go-checks:
+    name: Go vet, tests & Zero-CGO builds
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Verify Zero-CGO purity
+        run: |
+          CGO_FILES=$(go list -f '{{.CgoFiles}}' ./... | grep -v '^\[\]$' || true)
+          if [ -n "$CGO_FILES" ]; then
+            echo "Forbidden CGO files detected: $CGO_FILES"
+            exit 1
+          fi
+
+      - name: Run go vet
+        run: go vet ./...
+
+      - name: Run go test
+        run: go test -v -race ./...
+
+      - name: Verify Zero-CGO production builds (arm64 & amd64)
+        run: |
+          mkdir -p bin
+          CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -trimpath -ldflags="-s -w -buildid=" -o bin/outpost-auth-linux-arm64 ./cmd/server
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-s -w -buildid=" -o bin/outpost-auth-linux-amd64 ./cmd/server
+          ls -lh bin/
+
+  rust-wasm-checks:
+    name: Rust tests, clippy & wasm32-wasip3 build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Rust toolchain (wasm32-wasip3)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-wasip3
+          components: clippy
+
+      - name: Cache Cargo artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: plugin -> target
+
+      - name: Run unit tests
+        working-directory: plugin
+        run: cargo test --locked
+
+      - name: Run clippy (wasm32-wasip3)
+        working-directory: plugin
+        run: cargo clippy --target wasm32-wasip3 --locked
+
+      - name: Build release WASM component
+        working-directory: plugin
+        run: |
+          cargo build --target wasm32-wasip3 --release --locked
+          ls -lh target/wasm32-wasip3/release/outpost_auth_pumpkin.wasm
+          sha256sum target/wasm32-wasip3/release/outpost_auth_pumpkin.wasm
+
+  docker-build-check:
+    name: Production Dockerfile check
+    needs: [go-checks, rust-wasm-checks]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build multi-arch image (no push)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: false
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

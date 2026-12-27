@@ -1,0 +1,5 @@
+package outpost:http-client;
+
+world http-client {
+    import wasi:http/client@0.3.0;
+}

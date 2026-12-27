@@ -1,0 +1,32 @@
+# Pumpkin MC server configuration snippet for Raspberry Pi 4B (DietPi ARM64)
+# Merge these sections into your server's `pumpkin.toml`.
+
+[networking.java]
+enabled = true
+
+[networking.java.authentication]
+# Offline mode: students connect with any client (licensed or offline).
+# Access control is enforced server-side by the `outpost-auth` Rust WASM plugin
+# (Telegram Push 2FA + `/auth <token>`).
+enabled = false
+
+[plugins]
+enabled = true
+hot_reload = false
+allow_unsigned = true
+ask_permission_confirmation = false
+verify_signatures = false
+
+# Capability sandbox for the `outpost-auth` plugin:
+# - Only allowed to read/write its own data folder (`plugins/data/outpost-auth/`)
+# - Outbound HTTP restricted to loopback (`127.0.0.1:8080`) for talking to Go backend
+[plugins.overrides."outpost-auth"]
+enabled = true
+allow_unsigned = true
+max_memory_mb = 64
+loopback_only = true
+allowed_permissions = [
+    "fs.read.data",
+    "fs.write.data",
+    "http.outbound",
+]
