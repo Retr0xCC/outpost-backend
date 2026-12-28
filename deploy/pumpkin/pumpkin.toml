@@ -3,11 +3,19 @@
 
 [networking.java]
 enabled = true
+encryption = true
+online_mode = false
 
 [networking.java.authentication]
 # Offline mode: students connect with any client (licensed or offline).
 # Access control is enforced server-side by the `outpost-auth` Rust WASM plugin
 # (Telegram Push 2FA + `/auth <token>`).
+enabled = false
+
+[networking.bedrock]
+online_mode = false
+
+[networking.bedrock.authentication]
 enabled = false
 
 [plugins]
